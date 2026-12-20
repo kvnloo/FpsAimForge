@@ -230,6 +230,7 @@ class PlaylistRunComponentImpl : public PlaylistRunComponent {
 
     std::vector<float> score_levels;
     std::vector<float> scores;
+    std::vector<float> target_scores;
     std::vector<std::string> scores_help;
     bool has_score_level = false;
 
@@ -253,6 +254,7 @@ class PlaylistRunComponentImpl : public PlaylistRunComponent {
     for (const auto& item : progress_items) {
       float level = 0;
       float high_score = 0;
+      float target_score = 0;
       std::string help_text;
       auto maybe_high_score = run->high_score_cache.Get(item.item.scenario());
       if (maybe_high_score) {
@@ -267,7 +269,7 @@ class PlaylistRunComponentImpl : public PlaylistRunComponent {
 
         auto scenario_def = app_.scenario_manager().GetEvaluatedScenarioDef(item.item.scenario());
         if (scenario_def) {
-          float target_score = GetTargetScore(item.item.scenario(), *scenario_def, run);
+          target_score = GetTargetScore(item.item.scenario(), *scenario_def, run);
           level = GetScenarioScoreLevel(high_score, target_score);
           if (level > 0) {
             has_score_level = true;
@@ -275,6 +277,7 @@ class PlaylistRunComponentImpl : public PlaylistRunComponent {
         }
       }
       score_levels.push_back(level);
+      target_scores.push_back(target_score);
       scores.push_back(high_score);
       scores_help.push_back(help_text);
     }
@@ -334,6 +337,8 @@ class PlaylistRunComponentImpl : public PlaylistRunComponent {
           } else {
             ImGui::TextAligned(1.0f, -FLT_MIN, "%s", std::format("5 {}", icons::kVerified).c_str());
           }
+          ImGui::HelpTooltip(
+              std::format("Target score: {}", MaybeIntToString(target_scores[i], 1)));
         }
       }
 
