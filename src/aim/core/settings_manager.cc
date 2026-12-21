@@ -63,10 +63,13 @@ Settings GetDefaultSettings() {
   binds->mutable_quick_metronome()->set_mapping1("B");
   binds->mutable_adjust_crosshair_size()->set_mapping1("C");
   binds->mutable_adjust_health_bar_size()->set_mapping1("H");
-  binds->mutable_quick_settings()->set_mapping1("S");
+  binds->mutable_quick_settings()->set_mapping1("F");
   binds->mutable_edit_scenario()->set_mapping1("U");
+
   binds->mutable_left()->set_mapping1("A");
   binds->mutable_right()->set_mapping1("D");
+  binds->mutable_forward()->set_mapping1("W");
+  binds->mutable_back()->set_mapping1("S");
 
   SoundSettings* sounds = settings.mutable_sounds();
   *sounds = GetDefaultSoundSettings();

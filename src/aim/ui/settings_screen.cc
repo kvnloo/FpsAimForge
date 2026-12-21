@@ -187,7 +187,7 @@ class SettingsScreen : public UiScreen {
                             .set_default(35),
                         PROTO_FLOAT_FIELD(Settings, &updater_.settings, cm_per_360));
       ImGui::SameLine();
-      ImGui::HelpMarker("Adjust within a run by holding \"s\" and using the scroll wheel");
+      ImGui::HelpMarker("Adjust within a run by holding \"f\" and using the scroll wheel");
 
       ImGui::InputFloat(ImGui::InputFloatParams::WithLabelAsId("DPI")
                             .set_step(100, 200)
